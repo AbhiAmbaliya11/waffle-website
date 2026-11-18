@@ -12,6 +12,7 @@ const ALLOWED_TABLES = new Set([
   "contact_leads",
   "franchise_leads",
   "event_bookings",
+  "instagram_posts",
 ]);
 
 // Tables that public can read without admin auth
@@ -20,6 +21,7 @@ const PUBLIC_READ_TABLES = new Set([
   "stores",
   "blog_posts",
   "past_events",
+  "instagram_posts",
 ]);
 
 // Tables that public can insert into (contact forms, franchise enquiry, event booking)

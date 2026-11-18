@@ -9,6 +9,7 @@ import {
   Users,
   MapPin,
 } from "lucide-react";
+import { FaInstagram } from "react-icons/fa6";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,8 @@ export default async function AdminDashboard() {
     { count: newEventCount },
     { count: storeCount },
     { count: activeStoreCount },
+    { count: instagramCount },
+    { count: activeInstagramCount },
   ] = await Promise.all([
     supabase.from("products").select("*", { count: "exact", head: true }),
     supabase
@@ -65,6 +68,15 @@ export default async function AdminDashboard() {
       .then(res => res, () => ({ count: 0 })),
     supabase
       .from("stores")
+      .select("*", { count: "exact", head: true })
+      .eq("is_active", true)
+      .then(res => res, () => ({ count: 0 })),
+    supabase
+      .from("instagram_posts")
+      .select("*", { count: "exact", head: true })
+      .then(res => res, () => ({ count: 0 })),
+    supabase
+      .from("instagram_posts")
       .select("*", { count: "exact", head: true })
       .eq("is_active", true)
       .then(res => res, () => ({ count: 0 })),
@@ -123,12 +135,22 @@ export default async function AdminDashboard() {
       bg: "rgba(168, 85, 247, 0.12)",
       href: "/admin/events",
     },
+    {
+      label: "Instagram Posts",
+      value: instagramCount ?? 0,
+      sub: `${activeInstagramCount ?? 0} active`,
+      icon: FaInstagram,
+      color: "#e1306c",
+      bg: "rgba(225, 48, 108, 0.12)",
+      href: "/admin/instagram",
+    },
   ];
 
   const quickActions = [
     { label: "Add Product", href: "/admin/products", icon: "🍽️" },
     { label: "New Blog Post", href: "/admin/blogs", icon: "✍️" },
     { label: "Manage Castles", href: "/admin/stores", icon: "🏰" },
+    { label: "Instagram Feed", href: "/admin/instagram", icon: "📸" },
     { label: "View Leads", href: "/admin/leads", icon: "📨" },
   ];
 

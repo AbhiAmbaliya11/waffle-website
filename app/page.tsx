@@ -11,24 +11,31 @@ import BrandStorySection from "./components/BrandStorySection";
 import ShowstopperSection from "./components/ShowstopperSection";
 import WaffleverseSection from "./components/WaffleverseSection";
 import StoreSection from "./components/StoreSection";
+import InstagramFeedSection from "./components/InstagramFeedSection";
 import Footer from "./components/Footer";
+import WelcomePopup from "./components/WelcomePopup";
 import "./home.css";
 
 const slides = [
   {
-    image: "/images/image-slider-1.jpg",
-    title: "Rich Chocolate Overload",
-    subtitle: "Sweet Indulgence",
+    image: "/images/Hour Special.jpg",
+    title: "Hour Special",
+    subtitle: "Limited Time Treats",
   },
   {
-    image: "/images/image-slider-2.jpg",
-    title: "Every Bite, Pure Delight",
-    subtitle: "Fruity Feast",
+    video: "/videos/CASTLE BREW-TV.mp4",
+    title: "Castle Brew TV",
+    subtitle: "Signature Chill",
   },
   {
-    image: "/images/image-slider-3.jpg",
-    title: "Classic Golden Maple",
-    subtitle: "Timeless Classic",
+    video: "/videos/Kunafa.mp4",
+    title: "Crispy Kunafa",
+    subtitle: "Royal Sweetness",
+  },
+  {
+    video: "/videos/CASTLE BREW.mp4",
+    title: "Castle Brew",
+    subtitle: "Cold & Refreshing",
   },
 ];
 
@@ -69,14 +76,6 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeMenu, setActiveMenu] = useState(1);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 3000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
@@ -87,6 +86,7 @@ export default function Home() {
 
   return (
     <main className="home">
+      <WelcomePopup />
       <HeroSection />
       <ImageSliderSection
         slides={slides}
@@ -106,6 +106,7 @@ export default function Home() {
       <WaffleverseSection />
       <CelebrateSection />
       <StoreSection />
+      <InstagramFeedSection />
       <Footer />
     </main>
   );

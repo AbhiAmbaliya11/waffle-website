@@ -3,8 +3,22 @@
 import { useState, useEffect } from "react";
 import Footer from "../components/Footer";
 import "./events.css";
-import { motion } from "framer-motion";
-import { Camera, Heart, Music, Moon, Star, CalendarDays } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Camera,
+  Heart,
+  Music,
+  Moon,
+  Star,
+  CalendarDays,
+  MapPin,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+} from "lucide-react";
+import { FaInstagram } from "react-icons/fa6";
 import { createClient } from "@/lib/db/client";
 
 interface PastEvent {
@@ -16,9 +30,130 @@ interface PastEvent {
   tags: string[];
 }
 
+interface RoyalMemory {
+  id: string;
+  title: string;
+  category: string;
+  image: string;
+  location: string;
+  date: string;
+  caption: string;
+}
+
+const royalMemories: RoyalMemory[] = [
+  {
+    id: "mem-1",
+    title: "100+ Stores Milestone Celebration",
+    category: "Store Openings",
+    image: "/images/BRAND_AWARNESS_WEB.jpg",
+    location: "Pan India",
+    date: "16 Months Journey",
+    caption:
+      "Crowning 17 states across India with royal waffle happiness, 100+ stores, and unforgettable sweet memories.",
+  },
+  {
+    id: "mem-2",
+    title: "Midnight Dessert Crawl",
+    category: "Squad Vibes",
+    image: "/images/1779777881984-dsc05668.jpg",
+    location: "Castle Central",
+    date: "Night Owls",
+    caption:
+      "When midnight strikes, waffle cravings take over. Good music, thick coolers, and late-night squad laughs.",
+  },
+  {
+    id: "mem-3",
+    title: "Royal Birthday Celebrations",
+    category: "Celebrations",
+    image: "/images/birthday-waffle.png",
+    location: "VIP Castle Lounge",
+    date: "Birthday Special",
+    caption:
+      "Making birthdays sweeter with towering waffle cakes, golden crowns, and celebration sparklers.",
+  },
+  {
+    id: "mem-4",
+    title: "Creator Meet & Taste Testing",
+    category: "Foodie Love",
+    image: "/images/1779777720040-dsc05963.jpg",
+    location: "Grand Tasting Hall",
+    date: "Creator Collab",
+    caption:
+      "Behind the scenes with top food creators diving into warm Belgian chocolate overloads and signature shakes.",
+  },
+  {
+    id: "mem-5",
+    title: "Castle Hour Special Treats",
+    category: "Foodie Love",
+    image: "/images/Hour Special.jpg",
+    location: "All Outlets",
+    date: "1 PM - 5 PM Treat",
+    caption:
+      "Daily happy hour goodness — crispy waffles, chilled shakes, and exclusive afternoon delights.",
+  },
+  {
+    id: "mem-6",
+    title: "Family Sunday Fam-Jam",
+    category: "Celebrations",
+    image: "/images/1779773589354-dsc05033.jpg",
+    location: "Castle Express",
+    date: "Sunday Treat",
+    caption:
+      "Sweet moments shared across generations: fluffy mini pancakes, crispy waffles, and endless smiles.",
+  },
+  {
+    id: "mem-7",
+    title: "New Castle Inauguration",
+    category: "Store Openings",
+    image: "/images/1782898517257-1n1a3492-jpg.jpg",
+    location: "New Store Launch",
+    date: "Grand Opening",
+    caption:
+      "The ribbon was cut and the doors opened to hundreds of waffle lovers stepping into our newest kingdom.",
+  },
+  {
+    id: "mem-8",
+    title: "Belgian Chocolate Long Sticks",
+    category: "Squad Vibes",
+    image: "/images/1779859888744-belgian-chocolate-long-waffle-stick.jpg",
+    location: "Walk-in Street Corner",
+    date: "Street Treat",
+    caption:
+      "On-the-go crunch loaded with rich chocolate and sprinkles — perfection in every bite.",
+  },
+];
+
+const categories = ["All", "Celebrations", "Store Openings", "Squad Vibes", "Foodie Love"];
+
 export default function RoyalEventsPage() {
   const [eventsList, setEventsList] = useState<PastEvent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeMemoryIndex, setActiveMemoryIndex] = useState<number | null>(null);
+
+  const filteredMemories =
+    activeFilter === "All"
+      ? royalMemories
+      : royalMemories.filter((m) => m.category === activeFilter);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (activeMemoryIndex === null) return;
+      if (e.key === "Escape") setActiveMemoryIndex(null);
+      if (e.key === "ArrowLeft") {
+        setActiveMemoryIndex((prev) =>
+          prev !== null && prev > 0 ? prev - 1 : filteredMemories.length - 1
+        );
+      }
+      if (e.key === "ArrowRight") {
+        setActiveMemoryIndex((prev) =>
+          prev !== null && prev < filteredMemories.length - 1 ? prev + 1 : 0
+        );
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeMemoryIndex, filteredMemories.length]);
 
   useEffect(() => {
     async function fetchDatabaseEvents() {
@@ -155,6 +290,195 @@ export default function RoyalEventsPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Royal Memories Section */}
+        <section className="royal-memories-section" id="royal-memories">
+          <div className="section-header">
+            <span className="section-pill">Cherished Moments</span>
+            <h2>Royal <span>Memories</span></h2>
+            <p style={{ color: "rgba(43, 18, 6, 0.7)", fontSize: "1.1rem" }}>
+              A gallery of smiles, celebrations, midnight cravings, and golden moments captured across our kingdoms.
+            </p>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="memories-filter-tabs">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveFilter(cat)}
+                className={`memories-filter-btn ${activeFilter === cat ? "active" : ""}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Memories Cards Grid */}
+          <motion.div layout className="memories-grid">
+            <AnimatePresence>
+              {filteredMemories.map((memory, index) => (
+                <motion.div
+                  layout
+                  key={memory.id}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  transition={{ duration: 0.35 }}
+                  className="memory-card"
+                  onClick={() => setActiveMemoryIndex(index)}
+                >
+                  <div className="memory-card-img-wrap">
+                    <img
+                      src={memory.image}
+                      alt={memory.title}
+                      className="memory-card-img"
+                      loading="lazy"
+                    />
+                    <div className="memory-tag-badge">{memory.category}</div>
+
+                    <div className="memory-card-overlay">
+                      <h3 className="memory-card-title">{memory.title}</h3>
+                      <p className="memory-card-desc">{memory.caption}</p>
+                      <div className="memory-card-meta">
+                        <span className="memory-card-location">
+                          <MapPin size={14} />
+                          {memory.location}
+                        </span>
+                        <div className="memory-expand-icon" title="View Full Memory">
+                          <Maximize2 size={16} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+
+          {/* Instagram / Community Invite Banner */}
+          <div className="memories-invite-banner">
+            <div className="memories-invite-text">
+              <h3>Have a Royal Moment with Us?</h3>
+              <p>
+                Tag <strong>@waffle_castle_official</strong> on Instagram with{" "}
+                <strong>#RoyalMemories</strong> to get featured on our wall of fame!
+              </p>
+            </div>
+            <a
+              href="https://www.instagram.com/waffle_castle_official/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="memories-invite-btn"
+            >
+              <FaInstagram size={18} />
+              <span>Share on Instagram</span>
+            </a>
+          </div>
+
+          {/* Interactive Lightbox Modal */}
+          <AnimatePresence>
+            {activeMemoryIndex !== null && filteredMemories[activeMemoryIndex] && (
+              <motion.div
+                className="memory-lightbox-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveMemoryIndex(null)}
+              >
+                <motion.div
+                  className="memory-lightbox-card"
+                  initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                  transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className="memory-lightbox-close"
+                    onClick={() => setActiveMemoryIndex(null)}
+                    aria-label="Close"
+                  >
+                    <X size={20} />
+                  </button>
+
+                  <div className="memory-lightbox-image-wrap">
+                    <img
+                      src={filteredMemories[activeMemoryIndex].image}
+                      alt={filteredMemories[activeMemoryIndex].title}
+                      className="memory-lightbox-image"
+                    />
+                  </div>
+
+                  <div className="memory-lightbox-info">
+                    <div>
+                      <div className="memory-lightbox-badges">
+                        <span className="memory-lightbox-pill">
+                          {filteredMemories[activeMemoryIndex].category}
+                        </span>
+                        <span className="memory-lightbox-date">
+                          {filteredMemories[activeMemoryIndex].date}
+                        </span>
+                      </div>
+                      <h3 className="memory-lightbox-title">
+                        {filteredMemories[activeMemoryIndex].title}
+                      </h3>
+                      <p className="memory-lightbox-desc">
+                        {filteredMemories[activeMemoryIndex].caption}
+                      </p>
+                      <div className="memory-lightbox-location">
+                        <MapPin size={16} />
+                        <span>{filteredMemories[activeMemoryIndex].location}</span>
+                      </div>
+                    </div>
+
+                    <div className="memory-lightbox-controls">
+                      <button
+                        type="button"
+                        className="memory-nav-btn prev"
+                        onClick={() =>
+                          setActiveMemoryIndex((prev) =>
+                            prev !== null && prev > 0
+                              ? prev - 1
+                              : filteredMemories.length - 1
+                          )
+                        }
+                        aria-label="Previous Memory"
+                      >
+                        <ChevronLeft size={20} />
+                      </button>
+                      <span
+                        style={{
+                          color: "#d8b493",
+                          fontSize: "14px",
+                          fontWeight: 700,
+                        }}
+                      >
+                        {activeMemoryIndex + 1} / {filteredMemories.length}
+                      </span>
+                      <button
+                        type="button"
+                        className="memory-nav-btn next"
+                        onClick={() =>
+                          setActiveMemoryIndex((prev) =>
+                            prev !== null && prev < filteredMemories.length - 1
+                              ? prev + 1
+                              : 0
+                          )
+                        }
+                        aria-label="Next Memory"
+                      >
+                        <ChevronRight size={20} />
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         {/* Event Spotlight */}

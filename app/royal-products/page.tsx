@@ -16,6 +16,7 @@ import "./royal-products.css";
 
 const categories = [
   "Waffle",
+  "New Arrival",
   "Mini Pancake",
   "Shakes & Beverages",
   "Waffle Stick",
@@ -26,7 +27,7 @@ const categories = [
 const features = [
   {
     title: "Royal Variety",
-    desc: "A curated selection of 6 premium categories, each offering a unique flavor journey.",
+    desc: "A curated selection of 7 premium categories, each offering a unique flavor journey.",
     icon: <Crown size={28} />,
   },
   {

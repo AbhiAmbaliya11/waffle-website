@@ -14,6 +14,7 @@ import {
   Sparkles,
   MapPin,
 } from "lucide-react";
+import { FaInstagram } from "react-icons/fa6";
 import "./admin.css";
 
 const navItems = [
@@ -46,6 +47,11 @@ const navItems = [
     label: "Castle Locator",
     href: "/admin/stores",
     icon: MapPin,
+  },
+  {
+    label: "Instagram Feed",
+    href: "/admin/instagram",
+    icon: FaInstagram,
   },
 
   {

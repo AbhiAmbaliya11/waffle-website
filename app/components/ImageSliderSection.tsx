@@ -5,7 +5,9 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
 type SlideType = {
-  image: string;
+  image?: string;
+  video?: string;
+  mediaType?: "image" | "video";
   title: string;
   subtitle: string;
 };
@@ -25,6 +27,11 @@ export default function ImageSliderSection({
   prevSlide,
   nextSlide,
 }: ImageSliderSectionProps) {
+  const current = slides[currentSlide] || slides[0];
+  const mediaSrc = current.video || current.image || "";
+  const isVideo =
+    current.mediaType === "video" || /\.(mp4|webm|mov|ogg)$/i.test(mediaSrc);
+
   return (
     <section className="image-slider-section">
       <div className="slider-heading section-title">
@@ -32,16 +39,30 @@ export default function ImageSliderSection({
       </div>
 
       <div className="image-slider">
-
-        <motion.img
-          key={currentSlide}
-          src={slides[currentSlide].image}
-          alt={slides[currentSlide].title}
-          className="slider-image"
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7 }}
-        />
+        {isVideo ? (
+          <motion.video
+            key={`slide-vid-${currentSlide}`}
+            src={mediaSrc}
+            className="slider-image"
+            autoPlay
+            muted
+            loop
+            playsInline
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+          />
+        ) : (
+          <motion.img
+            key={`slide-img-${currentSlide}`}
+            src={mediaSrc}
+            alt={current.title}
+            className="slider-image"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7 }}
+          />
+        )}
 
         <div className="slider-content-box">
           <motion.p
@@ -50,7 +71,7 @@ export default function ImageSliderSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            {slides[currentSlide].subtitle}
+            {current.subtitle}
           </motion.p>
           <motion.h3
             key={`title-${currentSlide}`}
@@ -58,7 +79,7 @@ export default function ImageSliderSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            {slides[currentSlide].title}
+            {current.title}
           </motion.h3>
         </div>
 

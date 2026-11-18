@@ -12,7 +12,7 @@ const navItems = [
   { label: "Our Journey", href: "/our-journey" },
   { label: "Royal Products", href: "/royal-products" },
   { label: "Castle Locator", href: "/castle-locator" },
-  { label: "Franchises", href: "/franchise" },
+  { label: "Franchise", href: "/franchise" },
   { label: "Royal Events", href: "/royal-events" },
   { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact-us" },

@@ -136,3 +136,23 @@ CREATE TABLE IF NOT EXISTS public.admin_users (
   name          TEXT NOT NULL DEFAULT 'Admin',
   created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ─── 9. Instagram Posts ─────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.instagram_posts (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title         TEXT NOT NULL DEFAULT '',
+  caption       TEXT NOT NULL DEFAULT '',
+  media_type    TEXT NOT NULL DEFAULT 'video',
+  media_url     TEXT NOT NULL,
+  post_url      TEXT NOT NULL DEFAULT 'https://www.instagram.com/waffle_castle_official/',
+  display_order INTEGER NOT NULL DEFAULT 0,
+  is_active     BOOLEAN NOT NULL DEFAULT true,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+DROP TRIGGER IF EXISTS set_instagram_posts_updated_at ON public.instagram_posts;
+CREATE TRIGGER set_instagram_posts_updated_at
+  BEFORE UPDATE ON public.instagram_posts
+  FOR EACH ROW EXECUTE PROCEDURE handle_updated_at();
+

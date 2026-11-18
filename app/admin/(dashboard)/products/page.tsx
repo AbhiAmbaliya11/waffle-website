@@ -25,6 +25,7 @@ interface Product {
 const CATEGORIES = [
   "All",
   "Waffle",
+  "New Arrival",
   "Mini Pancake",
   "Shakes & Beverages",
   "Waffle Stick",

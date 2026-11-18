@@ -27,16 +27,18 @@ export async function POST(request: Request) {
     const uniqueFilename = `${Date.now()}-${sanitizedBase}${ext}`;
 
     const fileBuffer = Buffer.from(await file.arrayBuffer());
-    const publicImagesDir = path.join(process.cwd(), "public", "images");
+    const isVideo = [".mp4", ".mov", ".webm", ".ogg"].includes(ext);
+    const subFolder = isVideo ? "videos" : "images";
+    const targetDir = path.join(process.cwd(), "public", subFolder);
 
     // Ensure directory exists
-    await fs.mkdir(publicImagesDir, { recursive: true });
+    await fs.mkdir(targetDir, { recursive: true });
 
-    const filePath = path.join(publicImagesDir, uniqueFilename);
+    const filePath = path.join(targetDir, uniqueFilename);
     await fs.writeFile(filePath, fileBuffer);
 
     // Return the public relative URL
-    const publicUrl = `/images/${uniqueFilename}`;
+    const publicUrl = `/${subFolder}/${uniqueFilename}`;
     return NextResponse.json({ url: publicUrl });
   } catch (error: any) {
     console.error("Upload handler error:", error);

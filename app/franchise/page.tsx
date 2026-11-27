@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { TrendingUp, Sparkles, Users, Coins, Trophy, Award } from "lucide-react";
+import { TrendingUp, Sparkles, Users, Coins, Trophy, Award, ChevronDown } from "lucide-react";
 import Footer from "../components/Footer";
 import "./franchise.css";
 
@@ -78,15 +78,44 @@ const whyWaffleItems = [
   },
   {
     title: "Proven Success",
-    desc: "Outlets launched in Dec 2024 generated rapid traction and overwhelming customer rating support.",
+    desc: "With 120+ stores across India, our outlets generate rapid traction and overwhelming customer rating support.",
     iconName: "Award",
     colSpan: "bento-col-1",
-    badge: "Two Outlets Live",
-    pills: ["Launched Dec 2024", "4.8+ Star Rating"]
+    badge: "120+ Stores Live",
+    pills: ["120+ Outlets", "4.8+ Star Rating"]
+  }
+];
+
+const franchiseFaqs = [
+  {
+    question: "What support does Waffle Castle provide to new franchise partners?",
+    answer:
+      "We provide end-to-end launch and ongoing support, including site feasibility audits, standard store layout design, kitchen staff training, raw material setup, POS billing software, online delivery registration, and grand opening marketing."
+  },
+  {
+    question: "Do I need prior food or cafe experience to own a franchise?",
+    answer:
+      "No prior F&B experience is required. Our standardized recipes, food training modules, daily consumption trackers, and regular quality audits make operations easy to learn and manage."
+  },
+  {
+    question: "What kind of location is ideal for a Waffle Castle outlet?",
+    answer:
+      "High-footfall zones such as shopping malls, busy high streets, college hubs, and ground-floor storefronts with strong visibility work best. Our real estate team assists with location evaluation and feasibility checks."
+  },
+  {
+    question: "How does Waffle Castle help with marketing and online delivery?",
+    answer:
+      "We support onboarding on major online delivery platforms, provide social media and ground marketing guidance, and help plan your grand opening event to build early local traction."
+  },
+  {
+    question: "How can I get the investment details and ROI breakdown?",
+    answer:
+      "Fill out the franchise inquiry form on this page with your city, state, and preferred launch timeline. Our franchise team will connect with you directly to share format options, investment details, and ROI projections."
   }
 ];
 
 export default function FranchisePage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -155,7 +184,7 @@ export default function FranchisePage() {
               transition={{ duration: 1 }}
             >
               <span className="section-subtitle">The Royal Invitation</span>
-              <h2 className="section-title">Bring The Taste Of <span className="highlight">Magic To Your City</span></h2>
+              <h1 className="section-title">Bring The Taste Of <span className="highlight">Magic To Your City</span></h1>
               <p>At Waffle Castle, we provide a proven and scalable business model backed by expert support and a strong brand foundation. Here’s why we’re the perfect partner for your franchise journey.</p>
               <div style={{ display: 'flex', gap: '20px', justifyContent: 'center' }}>
                 <button
@@ -178,7 +207,7 @@ export default function FranchisePage() {
               animate={{ y: [0, -30, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Image src="/images/Prince_1.png" alt="Waffle" width={220} height={220} />
+              <Image src="/images/Prince_1.png" alt="Waffle Castle Royal Prince mascot" width={220} height={220} />
             </motion.div>
             <motion.div
               className="floating-product"
@@ -186,7 +215,7 @@ export default function FranchisePage() {
               animate={{ y: [0, 40, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Image src="/images/Darbaan.png" alt="Mini Waffle" width={200} height={200} />
+              <Image src="/images/Darbaan.png" alt="Waffle Castle Darbaan mascot welcoming franchise partners" width={200} height={200} />
             </motion.div>
           </div>
         </section>
@@ -334,10 +363,10 @@ export default function FranchisePage() {
             <div className="love-grid">
               <div className="video-showcase">
                 <motion.div className="video-wrap" {...fadeInUp}>
-                  <video src="/videos/waffle-video.mp4" autoPlay muted loop />
+                  <video src="/videos/waffle-video.mp4" autoPlay muted loop playsInline />
                 </motion.div>
                 <motion.div className="video-wrap" {...fadeInUp} transition={{ delay: 0.2 }}>
-                  <video src="/videos/waffle-video.mp4" autoPlay muted loop />
+                  <video src="/videos/waffle-video.mp4" autoPlay muted loop playsInline />
                 </motion.div>
               </div>
               <motion.div className="love-content" {...fadeInUp}>
@@ -353,7 +382,7 @@ export default function FranchisePage() {
             <div className="google-reviews-panel">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '40px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                  <Image src="/images/logo.png" alt="Google" width={60} height={60} />
+                  <Image src="/images/logo.png" alt="Waffle Castle Google Reviews badge" width={60} height={60} />
                   <div>
                     <h4 style={{ fontSize: '1.5rem' }}>Waffle Castle</h4>
                     <span style={{ color: 'var(--royal-gold)' }}>★★★★★ 1,011 Google reviews</span>
@@ -402,7 +431,7 @@ export default function FranchisePage() {
               </div>
               <div className="support-center-logo">
                 <div className="logo-ring"></div>
-                <Image src="/images/logo.png" alt="Waffle Castle" width={250} height={250} />
+                <Image src="/images/logo.png" alt="Waffle Castle Support Ecosystem emblem" width={250} height={250} />
               </div>
               <div>
                 {systemSupports.right.map((item, i) => (
@@ -441,6 +470,48 @@ export default function FranchisePage() {
                 </ul>
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* --- Franchise FAQ Section --- */}
+        <section className="faq-section">
+          <div className="container">
+            <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+              <span className="section-subtitle">Got Questions?</span>
+              <motion.h2 className="section-title" {...fadeInUp}>
+                Frequently Asked <span className="highlight">Questions</span>
+              </motion.h2>
+            </div>
+
+            <div className="faq-list">
+              {franchiseFaqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    key={index}
+                    className={`premium-card faq-item ${isOpen ? "open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="faq-question"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                    >
+                      <span>{faq.question}</span>
+                      <ChevronDown
+                        size={20}
+                        className={`faq-icon ${isOpen ? "rotated" : ""}`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="faq-answer">
+                        <p>{faq.answer}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
       </main>

@@ -637,7 +637,7 @@
 /* Article Hero Image banner */
 .article-banner {
   width: 100%;
-  height: clamp(300px, 45vh, 550px);
+  height: auto;
   border-radius: 36px;
   overflow: hidden;
   margin-bottom: 50px;
@@ -859,7 +859,7 @@
   }
 
   .article-banner {
-    height: 250px;
+    height: auto;
     border-radius: 20px;
     margin-bottom: 30px;
   }

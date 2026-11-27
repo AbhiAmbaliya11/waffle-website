@@ -23,15 +23,83 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://wafflecastle.in"),
   title: "Best Waffles in India | Premium Dessert Cafe - Waffle Castle",
   description:
     "Taste the royal waffle experience at Waffle Castle. Explore delicious waffles, pancakes, shakes, and desserts made with premium ingredients.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Best Waffles in India | Premium Dessert Cafe - Waffle Castle",
+    description:
+      "Taste the royal waffle experience at Waffle Castle. Explore delicious waffles, pancakes, shakes, and desserts made with premium ingredients.",
+    url: "/",
+    siteName: "Waffle Castle",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/waffle-castle-india-stores-banner.jpg",
+        alt: "Waffle Castle - Best Waffles in India",
+      },
+    ],
+  },
   icons: {
     icon: "/images/logo.png",
   },
   verification: {
     google: "a1HeiD6QmT_u3_CfCwUgED3v8TdcHxJu0oHH73g2VR8",
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://wafflecastle.in/#organization",
+  name: "Waffle Castle",
+  alternateName: "Waffle Castle Official",
+  url: "https://wafflecastle.in/",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://wafflecastle.in/images/logo.png",
+  },
+  image: "https://wafflecastle.in/images/logo.png",
+  description:
+    "Waffle Castle is India's royal waffle brand, serving waffles, mini pancakes, shakes, waffle sticks and desserts made with premium ingredients, with 120+ stores across India.",
+  foundingDate: "2023-12",
+  email: "info@wafflecastle.in",
+  telephone: "+91-95377-88817",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Titanium Business Park, D-Block, 9th Floor, Near Railway Under Bridge, Makarba",
+    addressLocality: "Ahmedabad",
+    addressRegion: "Gujarat",
+    postalCode: "380051",
+    addressCountry: "IN",
+  },
+  areaServed: {
+    "@type": "Country",
+    name: "India",
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+91-95377-88817",
+      email: "info@wafflecastle.in",
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi", "Gujarati"],
+    },
+  ],
+  sameAs: [
+    "https://www.facebook.com/wafflecastleofficial",
+    "https://www.instagram.com/waffle_castle_official/",
+    "https://www.youtube.com/@WaffleCastle",
+    "https://x.com/Waffle_castle",
+    "https://www.linkedin.com/company/waffle-castle-official/",
+  ],
 };
 
 export default function RootLayout({
@@ -45,6 +113,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-QT60PJ072E"
           strategy="afterInteractive"

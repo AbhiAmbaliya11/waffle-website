@@ -89,15 +89,15 @@ export default function FranchiseSection() {
           >
             <div className="frame-big">
               <img
-                src="/images/slide-1.jpg"
-                alt="Waffle event"
+                src="/images/waffle-castle-event-crowd.jpg"
+                alt="Waffle Castle store launch event and crowd"
                 className="franchise-image"
               />
             </div>
             <div className="frame-small">
               <img
-                src="/images/slide-2.jpg"
-                alt="Waffle crowd"
+                src="/images/waffle-castle-store-celebration.jpg"
+                alt="Customers celebrating at a Waffle Castle outlet"
                 className="franchise-image"
               />
             </div>
@@ -113,7 +113,7 @@ export default function FranchiseSection() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               viewport={{ once: false, amount: 0.35 }}
             >
-              <img src="/images/man2.svg" alt="Man celebrating" />
+              <img src="/images/waffle-castle-celebration-character.svg" alt="Waffle Castle mascot celebrating franchise growth" />
             </motion.div>
             <motion.div
               className="sound-pill"

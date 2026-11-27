@@ -58,7 +58,7 @@ export default function WelcomePopup() {
             {/* Welcome Image Only */}
             <div className="welcome-popup-image-wrap">
               <img
-                src="/images/BRAND_AWARNESS_WEB.jpg"
+                src="/images/waffle-castle-india-stores-banner.jpg"
                 alt="Waffle Castle - Growing Moments Across India"
                 className="welcome-popup-image"
               />

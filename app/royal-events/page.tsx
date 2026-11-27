@@ -43,13 +43,13 @@ interface RoyalMemory {
 const royalMemories: RoyalMemory[] = [
   {
     id: "mem-1",
-    title: "100+ Stores Milestone Celebration",
+    title: "120+ Stores Milestone Celebration",
     category: "Store Openings",
-    image: "/images/BRAND_AWARNESS_WEB.jpg",
+    image: "/images/waffle-castle-india-stores-banner.jpg",
     location: "Pan India",
     date: "16 Months Journey",
     caption:
-      "Crowning 17 states across India with royal waffle happiness, 100+ stores, and unforgettable sweet memories.",
+      "Crowning 17 states across India with royal waffle happiness, 120+ stores, and unforgettable sweet memories.",
   },
   {
     id: "mem-2",
@@ -85,7 +85,7 @@ const royalMemories: RoyalMemory[] = [
     id: "mem-5",
     title: "Castle Hour Special Treats",
     category: "Foodie Love",
-    image: "/images/Hour Special.jpg",
+    image: "/images/hour-special-waffle.jpg",
     location: "All Outlets",
     date: "1 PM - 5 PM Treat",
     caption:

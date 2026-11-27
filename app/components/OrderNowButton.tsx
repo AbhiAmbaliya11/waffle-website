@@ -7,7 +7,7 @@ import { ShoppingBag } from "lucide-react";
 export default function OrderNowButton() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/franchise")) {
     return null;
   }
 

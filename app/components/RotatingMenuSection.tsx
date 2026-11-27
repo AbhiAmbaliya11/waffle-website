@@ -57,7 +57,7 @@ export default function RotatingMenuSection() {
 
       <motion.img
         src="/images/Darbaan.png"
-        alt="Waffle Girl"
+        alt="Waffle Castle mascot presenting the royal dessert menu"
         className="waffle-girl"
         initial={{ opacity: 0, y: -80, rotate: 8 }}
         whileInView={{ opacity: 1, y: 0, rotate: 0 }}

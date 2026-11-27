@@ -13,7 +13,7 @@ export default function BrandStorySection() {
         transition={{ duration: 0.8 }}
         viewport={{ once: false }}
       >
-        <img src="/images/waffle-main.png" alt="Waffle" className="brand-main-waffle" />
+        <img src="/images/waffle-main.png" alt="Signature Belgian waffle with chocolate drizzle at Waffle Castle" className="brand-main-waffle" />
       </motion.div>
 
       <motion.div
@@ -33,7 +33,7 @@ export default function BrandStorySection() {
         </p>
 
         <h3>
-          With 95+ stores across India, we’ve made waffles a nationwide obsession.
+          With 120+ stores across India, we’ve made waffles a nationwide obsession.
         </h3>
 
         <Link href="/our-journey" className="cta-btn white">

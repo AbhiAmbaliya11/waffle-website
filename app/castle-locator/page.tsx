@@ -33,7 +33,7 @@ export default function CastleLocator() {
         }
 
         const grouped: { [city: string]: { name: string, address: string, link: string, directions_link?: string }[] } = {};
-        data.forEach(item => {
+        data.forEach((item: { city: string; name: string; address: string; link?: string; directions_link?: string }) => {
           if (!grouped[item.city]) {
             grouped[item.city] = [];
           }
@@ -81,6 +81,22 @@ export default function CastleLocator() {
 
   const cities = ["All", ...storeData.map(d => d.city)];
 
+  const topCities = useMemo(() => {
+    return [...storeData]
+      .map((group) => ({
+        city: group.city,
+        count: group.stores.length,
+      }))
+      .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city))
+      .slice(0, 10);
+  }, [storeData]);
+
+  const handleCityCardClick = (city: string) => {
+    setActiveCity(city);
+    setSearchQuery("");
+    document.getElementById("stores-directory")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   // Flatten the array to easily map through it and filter
   const allStores = useMemo(() => {
     const flatStores: { city: string, name: string, address: string, link: string, directions_link?: string }[] = [];
@@ -121,11 +137,38 @@ export default function CastleLocator() {
             </div>
 
             <div className="locator-hero-image">
-              <img src="/images/BRAND_AWARNESS_WEB.jpg" alt="Waffle Castle Locations" />
+              <img src="/images/waffle-castle-india-stores-banner.jpg" alt="Waffle Castle 120+ outlets across India" />
             </div>
           </div>
 
-          <div className="locator-search">
+          {!loading && topCities.length > 0 && (
+            <section className="top-cities-section" aria-label="Top 10 Cities">
+              <div className="top-cities-header">
+                <span className="section-pill">Popular Hubs</span>
+                <h2>Top 10 <span>Cities</span></h2>
+                <p>Explore our most-loved Waffle Castle destinations across India. Select a city to view its outlets.</p>
+              </div>
+              <div className="top-cities-grid">
+                {topCities.map((item, idx) => (
+                  <button
+                    key={item.city}
+                    type="button"
+                    className={`top-city-card ${activeCity === item.city ? "active" : ""}`}
+                    onClick={() => handleCityCardClick(item.city)}
+                  >
+                    <span className="top-city-rank">#{idx + 1}</span>
+                    <div className="top-city-info">
+                      <h3>{item.city}</h3>
+                      <span>{item.count} {item.count === 1 ? "Outlet" : "Outlets"}</span>
+                    </div>
+                    <MapPin size={18} className="top-city-icon" />
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div id="stores-directory" className="locator-search">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>

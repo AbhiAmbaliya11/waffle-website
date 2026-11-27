@@ -18,12 +18,12 @@ import "./home.css";
 
 const slides = [
   {
-    image: "/images/Hour Special.jpg",
+    image: "/images/hour-special-waffle.jpg",
     title: "Hour Special",
     subtitle: "Limited Time Treats",
   },
   {
-    video: "/videos/CASTLE BREW-TV.mp4",
+    video: "/videos/castle-brew-tv.mp4",
     title: "Castle Brew TV",
     subtitle: "Signature Chill",
   },
@@ -33,7 +33,7 @@ const slides = [
     subtitle: "Royal Sweetness",
   },
   {
-    video: "/videos/CASTLE BREW.mp4",
+    video: "/videos/castle-brew.mp4",
     title: "Castle Brew",
     subtitle: "Cold & Refreshing",
   },
@@ -43,7 +43,7 @@ const menuItems = [
   {
     title: "Waffle",
     desc: "Fresh waffle topped with rich cream and irresistible cookie crunch.",
-    image: "/images/wc-1.png",
+    image: "/images/waffle-menu.png",
   },
   {
     title: "Mini Pancake",
@@ -53,7 +53,7 @@ const menuItems = [
   {
     title: "Shakes and Beverages",
     desc: "Creamy milkshakes, chilled coolers, and refreshing beverages.",
-    image: "/images/wc-3.png",
+    image: "/images/shakes-and-beverages-menu.png",
   },
   {
     title: "Waffle Stick",
@@ -63,12 +63,12 @@ const menuItems = [
   {
     title: "Royal Sweet Deals",
     desc: "Value-packed dessert combos crafted for sharing and indulgence.",
-    image: "/images/wc-5.png",
+    image: "/images/royal-sweet-deals.png",
   },
   {
     title: "Waffle Cake",
     desc: "Layers of waffles, cream, and toppings transformed into a cake.",
-    image: "/images/wc-6.png",
+    image: "/images/waffle-cake-menu.png",
   },
 ];
 

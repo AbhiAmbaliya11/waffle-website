@@ -120,7 +120,7 @@ export default function CelebrateSection() {
 
         {/* <motion.img
           src="/images/Prince_1.png"
-          alt="Royal Prince"
+          alt="Waffle Castle Royal Prince mascot"
           className="whistle-man"
           initial={{ opacity: 0, y: -160, x: 120 }}
           whileInView={{ opacity: 1, y: 0, x: 0 }}

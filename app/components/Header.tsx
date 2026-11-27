@@ -93,7 +93,7 @@ export default function Header() {
         >
           <div className="mobile-menu-top">
             <Link href="/" onClick={() => setOpen(false)}>
-              <img src="/images/logo.png" alt="Logo" className="mobile-logo" />
+              <img src="/images/logo.png" alt="Waffle Castle Logo" className="mobile-logo" />
             </Link>
             <button onClick={() => setOpen(false)} className="icon-btn" type="button">
               <X size={30} />
@@ -145,7 +145,7 @@ export default function Header() {
           <Link href="/" className="logo-wrap">
             <motion.img
               src="/images/logo.png"
-              alt="Waffle Logo"
+              alt="Waffle Castle Logo"
               className="logo"
               animate={{ rotate: [0, 6, 0], scale: [1, 1.03, 1] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}

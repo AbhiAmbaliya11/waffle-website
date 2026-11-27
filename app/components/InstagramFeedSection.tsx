@@ -177,7 +177,7 @@ export default function InstagramFeedSection() {
                   </div>
 
                   {/* Hover Overlay */}
-                  <div className="">
+                  <div className="instagram-card-overlay">
                     <div className="instagram-card-badge">
                       <FaInstagram size={22} />
                     </div>

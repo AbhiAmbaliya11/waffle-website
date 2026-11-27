@@ -22,12 +22,12 @@ import "./journey.css";
 const achievementImages = [
   {
     id: 1,
-    image: "/images/BRAND_AWARNESS_WEB.jpg",
-    alt: "100+ Stores Milestone - Growing Moments Across India",
+    image: "/images/waffle-castle-india-stores-banner.jpg",
+    alt: "120+ Stores Milestone - Growing Moments Across India",
   },
   {
     id: 2,
-    image: "/images/Hour Special.jpg",
+    image: "/images/hour-special-waffle.jpg",
     alt: "Castle Hour Specials Recognition",
   },
   {
@@ -95,7 +95,10 @@ export default function OurJourneyPage() {
               Our Royal Story <ArrowRight size={18} />
             </a>
             <div className="hero-stats">
-
+              <div className="stat-item">
+                <strong>120+</strong>
+                <span>Stores</span>
+              </div>
               <div className="stat-divider" />
               <div className="stat-item">
                 <strong>Premium</strong>
@@ -112,7 +115,7 @@ export default function OurJourneyPage() {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <div className="hero-main-wrapper">
-            <img src="/images/WC_POST.png" alt="Royal Waffle" className="hero-img-main floating" />
+            <img src="/images/waffle-castle-royal-waffle-post.png" alt="Waffle Castle signature royal waffle poster" className="hero-img-main floating" />
             <div className="hero-floating-card top-right glass">
               <Crown size={24} />
               <span>Signature Craft</span>
@@ -288,7 +291,7 @@ export default function OurJourneyPage() {
           transition={{ duration: 0.8 }}
         >
           <div className="story-img-main-wrap">
-            <img src="/images/waffle-main.png" alt="Signature Product" className="story-img-main" />
+            <img src="/images/waffle-main.png" alt="Handcrafted Belgian waffle with melted chocolate at Waffle Castle" className="story-img-main" />
           </div>
           <div className="story-brand-values">
             <div className="value-item"><Crown size={20} /> <span>Royal</span></div>

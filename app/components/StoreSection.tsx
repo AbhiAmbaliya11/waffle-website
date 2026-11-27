@@ -43,8 +43,8 @@ export default function StoreSection() {
         >
           <div className="store-img-frame">
             <img
-              src="/images/BRAND_AWARNESS_WEB.jpg"
-              alt="Store"
+              src="/images/waffle-castle-india-stores-banner.jpg"
+              alt="Waffle Castle outlets across India"
               className="store-pin"
             />
           </div>
@@ -58,8 +58,8 @@ export default function StoreSection() {
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
       >
         {/* <div className="scooty-wrapper">
-          <img src="/images/Scooty.gif" alt="Delivery Scooty" className="scooty-gif" />
-          <img src="/images/menu-mini.png" alt="Waffle Cargo" className="waffle-cargo" />
+          <img src="/images/Scooty.gif" alt="Waffle Castle delivery scooter illustration" className="scooty-gif" />
+          <img src="/images/menu-mini.png" alt="Waffle Castle mini pancakes and waffle box" className="waffle-cargo" />
         </div> */}
       </motion.div>
     </section>

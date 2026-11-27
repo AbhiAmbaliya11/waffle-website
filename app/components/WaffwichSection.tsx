@@ -49,7 +49,7 @@ export default function WaffwichSection() {
         viewport={{ once: false, amount: 0.3 }}
       >
         <div className="waffwich-badge">
-          <img src="/images/logo.png" alt="Logo Badge" />
+          <img src="/images/logo.png" alt="Waffle Castle Royal Badge" />
         </div>
         <h2>The Original <span>Waffle Castle</span></h2>
         <p>

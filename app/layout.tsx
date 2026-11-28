@@ -23,7 +23,7 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wafflecastle.in"),
+  metadataBase: new URL("https://www.wafflecastle.in"),
   title: "Best Waffles in India | Premium Dessert Cafe - Waffle Castle",
   description:
     "Taste the royal waffle experience at Waffle Castle. Explore delicious waffles, pancakes, shakes, and desserts made with premium ingredients.",
@@ -56,15 +56,15 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://wafflecastle.in/#organization",
+  "@id": "https://www.wafflecastle.in/#organization",
   name: "Waffle Castle",
   alternateName: "Waffle Castle Official",
-  url: "https://wafflecastle.in/",
+  url: "https://www.wafflecastle.in/",
   logo: {
     "@type": "ImageObject",
-    url: "https://wafflecastle.in/images/logo.png",
+    url: "https://www.wafflecastle.in/images/logo.png",
   },
-  image: "https://wafflecastle.in/images/logo.png",
+  image: "https://www.wafflecastle.in/images/logo.png",
   description:
     "Waffle Castle is India's royal waffle brand, serving waffles, mini pancakes, shakes, waffle sticks and desserts made with premium ingredients, with 120+ stores across India.",
   foundingDate: "2023-12",

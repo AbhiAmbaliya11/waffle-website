@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (vennerArticle) {
     const title = vennerArticle.seo?.title || vennerArticle.title;
     const description = vennerArticle.seo?.description || vennerArticle.excerpt;
-    const url = vennerArticle.url || `https://wafflecastle.in/blog/${slug}`;
+    const url = vennerArticle.url || `https://www.wafflecastle.in/blog/${slug}`;
     return {
       title: `${title} | Waffle Castle`,
       description,
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     );
     if (res.rows.length > 0) {
       const p = res.rows[0];
-      const url = `https://wafflecastle.in/blog/${slug}`;
+      const url = `https://www.wafflecastle.in/blog/${slug}`;
       return {
         title: `${p.title} | Waffle Castle`,
         description: p.excerpt,
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: `${staticPost.title} | Waffle Castle`,
       description: staticPost.excerpt,
-      alternates: { canonical: `https://wafflecastle.in/blog/${slug}` },
+      alternates: { canonical: `https://www.wafflecastle.in/blog/${slug}` },
     };
   }
 

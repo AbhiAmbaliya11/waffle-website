@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { query } from "@/lib/db";
 import { getArticles } from "@/lib/venner";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://wafflecastle.in";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wafflecastle.in";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = [

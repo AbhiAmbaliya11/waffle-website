@@ -170,6 +170,13 @@ export default function InstagramFeedSection() {
                       loop
                       playsInline
                       preload="auto"
+                      ref={(el) => {
+                        if (el) {
+                          el.defaultMuted = true;
+                          el.muted = true;
+                          el.volume = 0;
+                        }
+                      }}
                     />
                     <div className="reel-play-indicator">
                       <Play size={16} fill="#ffffff" color="#ffffff" />

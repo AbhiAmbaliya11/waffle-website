@@ -14,7 +14,7 @@ export default function ShareButtons({ slug, title }: ShareButtonsProps) {
   const shareUrl =
     typeof window !== "undefined"
       ? window.location.href
-      : `https://wafflecastle.in/blog/${slug}`;
+      : `https://www.wafflecastle.in/blog/${slug}`;
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {

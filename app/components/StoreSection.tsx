@@ -26,7 +26,7 @@ export default function StoreSection() {
           </p>
 
           <Link
-            href="/franchise"
+            href="/castle-locator"
             className="find-store-btn flex items-center gap-2"
           >
             Find Store

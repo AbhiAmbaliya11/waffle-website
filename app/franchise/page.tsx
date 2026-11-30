@@ -503,11 +503,9 @@ export default function FranchisePage() {
                         className={`faq-icon ${isOpen ? "rotated" : ""}`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="faq-answer">
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
+                    <div className="faq-answer" hidden={!isOpen}>
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
                 );
               })}

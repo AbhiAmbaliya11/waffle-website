@@ -38,8 +38,8 @@ export default function PrivacyPolicyPage() {
                 Welcome to Waffle Castle. We respect your privacy and are committed to protecting
                 your personal data. This Privacy Policy explains what information we collect when you
                 visit{" "}
-                <a href="https://wafflecastle.in/" target="_blank" rel="noopener noreferrer">
-                  https://wafflecastle.in/
+                <a href="https://www.wafflecastle.in/" target="_blank" rel="noopener noreferrer">
+                  https://www.wafflecastle.in/
                 </a>{" "}
                 (the &ldquo;Website&rdquo;), contact us, join our rewards program, subscribe to our
                 updates, or enquire about a franchise, and how we use, share and protect that

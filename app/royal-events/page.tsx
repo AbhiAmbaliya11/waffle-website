@@ -552,7 +552,7 @@ export default function RoyalEventsPage() {
                 </li>
                 <li>
                   <Heart size={20} className="point-icon" />
-                  <span>Tag @wafflecastle.in to be featured on our Royal Moments wall</span>
+                  <span>Tag @waffle_castle_official to be featured on our Royal Moments wall</span>
                 </li>
                 <li>
                   <CalendarDays size={20} className="point-icon" />

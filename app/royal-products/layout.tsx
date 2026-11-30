@@ -18,10 +18,37 @@ export const metadata: Metadata = {
   },
 };
 
+const royalProductsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://www.wafflecastle.in/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Royal Products",
+      item: "https://www.wafflecastle.in/royal-products",
+    },
+  ],
+};
+
 export default function RoyalProductsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(royalProductsJsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

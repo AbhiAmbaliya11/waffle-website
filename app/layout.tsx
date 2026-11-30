@@ -24,14 +24,14 @@ const pacifico = Pacifico({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.wafflecastle.in"),
-  title: "Best Waffles in India | Premium Dessert Cafe - Waffle Castle",
+  title: "Waffle Castle | Royal Waffles & Premium Dessert Cafe in India",
   description:
     "Taste the royal waffle experience at Waffle Castle. Explore delicious waffles, pancakes, shakes, and desserts made with premium ingredients.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Best Waffles in India | Premium Dessert Cafe - Waffle Castle",
+    title: "Waffle Castle | Royal Waffles & Premium Dessert Cafe in India",
     description:
       "Taste the royal waffle experience at Waffle Castle. Explore delicious waffles, pancakes, shakes, and desserts made with premium ingredients.",
     url: "/",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/waffle-castle-india-stores-banner.jpg",
-        alt: "Waffle Castle - Best Waffles in India",
+        alt: "Waffle Castle - Royal Waffles & Dessert Cafe in India",
       },
     ],
   },

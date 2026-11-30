@@ -549,6 +549,24 @@
   transform: scale(1.05);
 }
 
+.cta-box .footer-subscribe-consent {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 248, 205, 0.55);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.cta-box .footer-subscribe-consent a {
+  color: #f6a52a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cta-box .footer-subscribe-consent a:hover {
+  color: #fff;
+}
+
 .footer-contact-info p {
   margin-bottom: 12px;
   font-size: 16px;

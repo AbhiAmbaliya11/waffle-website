@@ -26,7 +26,7 @@ const systemSupports = {
     "Raw Material Setup & Kitchen Staff Training Support"
   ],
   right: [
-    "Marketing Guidelines & Sales Grow Up Guidelines",
+    "Marketing & Sales Growth Guidelines",
     "POS Billing Software",
     "Regular Food Innovation",
     "Standard Layout Given By Company",

@@ -9,70 +9,12 @@ import {
   Crown,
   Star,
   Zap,
-  Maximize2,
-  X,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import Footer from "../components/Footer";
 import "./journey.css";
 
-const achievementImages = [
-  {
-    id: 1,
-    image: "/images/waffle-castle-india-stores-banner.jpg",
-    alt: "120+ Stores Milestone - Growing Moments Across India",
-  },
-  {
-    id: 2,
-    image: "/images/hour-special-waffle.jpg",
-    alt: "Castle Hour Specials Recognition",
-  },
-  {
-    id: 3,
-    image: "/images/1782898517257-1n1a3492-jpg.jpg",
-    alt: "Royal Store Launch & Excellence",
-  },
-  {
-    id: 4,
-    image: "/images/1779777720040-dsc05963.jpg",
-    alt: "Culinary & Creator Event Recognition",
-  },
-  {
-    id: 5,
-    image: "/images/1779777881984-dsc05668.jpg",
-    alt: "Royal Hospitality Accolade",
-  },
-  {
-    id: 6,
-    image: "/images/1779773589354-dsc05033.jpg",
-    alt: "1 Million Smiles Milestone",
-  },
-];
-
 export default function OurJourneyPage() {
-  const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (activeImageIndex === null) return;
-      if (e.key === "Escape") setActiveImageIndex(null);
-      if (e.key === "ArrowLeft") {
-        setActiveImageIndex((prev) =>
-          prev !== null && prev > 0 ? prev - 1 : achievementImages.length - 1
-        );
-      }
-      if (e.key === "ArrowRight") {
-        setActiveImageIndex((prev) =>
-          prev !== null && prev < achievementImages.length - 1 ? prev + 1 : 0
-        );
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeImageIndex]);
   return (
     <main className="journey-page">
       <section className="journey-hero">
@@ -299,118 +241,6 @@ export default function OurJourneyPage() {
             <div className="value-item"><Zap size={20} /> <span>Flavour</span></div>
           </div>
         </motion.div>
-      </section>
-
-      {/* Achievements or Rewards Section */}
-      <section className="journey-achievements" id="achievements">
-        <motion.div
-          className="achievements-section-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="section-pill">Honors & Accolades</span>
-          <h2>Achievements or <span>Rewards</span></h2>
-          <p>
-            From industry recognition to culinary milestones, celebrate the royal moments,
-            honors, and customer love that define our journey of excellence.
-          </p>
-        </motion.div>
-
-        {/* Pure Image Grid */}
-        <div className="journey-achievements-image-grid">
-          {achievementImages.map((item, index) => (
-            <motion.div
-              key={item.id}
-              className="journey-achievement-img-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              onClick={() => setActiveImageIndex(index)}
-            >
-              <img
-                src={item.image}
-                alt={item.alt}
-                className="journey-achievement-img"
-                loading="lazy"
-              />
-              <div className="journey-achievement-img-overlay">
-                <div className="journey-zoom-btn" title="View Full Image">
-                  <Maximize2 size={20} />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Lightbox Modal */}
-        <AnimatePresence>
-          {activeImageIndex !== null && achievementImages[activeImageIndex] && (
-            <motion.div
-              className="achievements-lightbox-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setActiveImageIndex(null)}
-            >
-              <motion.div
-                className="achievements-lightbox-wrap"
-                initial={{ scale: 0.9, opacity: 0, y: 20 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                transition={{ type: "spring", stiffness: 350, damping: 28 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  type="button"
-                  className="achievements-lightbox-close"
-                  onClick={() => setActiveImageIndex(null)}
-                  aria-label="Close"
-                >
-                  <X size={22} />
-                </button>
-
-                <img
-                  src={achievementImages[activeImageIndex].image}
-                  alt={achievementImages[activeImageIndex].alt}
-                  className="achievements-lightbox-img"
-                />
-
-                <button
-                  type="button"
-                  className="achievements-lightbox-nav prev"
-                  onClick={() =>
-                    setActiveImageIndex((prev) =>
-                      prev !== null && prev > 0
-                        ? prev - 1
-                        : achievementImages.length - 1
-                    )
-                  }
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-
-                <button
-                  type="button"
-                  className="achievements-lightbox-nav next"
-                  onClick={() =>
-                    setActiveImageIndex((prev) =>
-                      prev !== null && prev < achievementImages.length - 1
-                        ? prev + 1
-                        : 0
-                    )
-                  }
-                  aria-label="Next image"
-                >
-                  <ChevronRight size={24} />
-                </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </section>
 
       <section className="product-highlights">

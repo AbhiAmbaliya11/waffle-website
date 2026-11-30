@@ -72,6 +72,10 @@ const popularSearches = [
   { label: "Waffle Delivery", href: "/castle-locator" },
   { label: "Order Waffles Online", href: "/castle-locator" },
   { label: "Waffles for Parties", href: "/royal-events" },
+  { label: "Birthday Waffle Offer", href: "/royal-events" },
+  { label: "Waffle Cake for Birthday", href: "/royal-products" },
+  { label: "Weekday Waffle Offer", href: "/royal-products" },
+  { label: "National Waffle Day", href: "/royal-events" },
   { label: "Waffle Castle Menu", href: "/royal-products" },
   { label: "Waffle Castle Outlets", href: "/castle-locator" },
   { label: "Waffle Castle Locations", href: "/castle-locator" },
@@ -140,9 +144,13 @@ export default function Footer() {
               <h3>Join the Kingdom</h3>
               <p>Subscribe for royal offers and new menu launches.</p>
               <form className="footer-subscribe">
-                <input type="email" placeholder="Your email" />
+                <input type="email" placeholder="Your email" aria-label="Email address" required />
                 <button type="submit">Join</button>
               </form>
+              <p className="footer-subscribe-consent">
+                By subscribing, you agree to receive updates and offers in accordance with our{" "}
+                <Link href="/privacy-policy">Privacy Policy</Link>.
+              </p>
             </div>
             <div className="footer-contact-info">
               <p>Email: <a href="mailto:info@wafflecastle.in">info@wafflecastle.in</a></p>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Crown,
@@ -42,10 +43,21 @@ const features = [
   },
 ];
 
-export default function RoyalProductsPage() {
-  const [activeCategory, setActiveCategory] = useState("Waffle");
+function RoyalProductsContent() {
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const initialCategory =
+    categoryParam && categories.includes(categoryParam) ? categoryParam : "Waffle";
+
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [productsList, setProductsList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (categoryParam && categories.includes(categoryParam)) {
+      setActiveCategory(categoryParam);
+    }
+  }, [categoryParam]);
 
   useEffect(() => {
     async function fetchDatabaseProducts() {
@@ -235,5 +247,13 @@ export default function RoyalProductsPage() {
 
       <Footer />
     </main>
+  );
+}
+
+export default function RoyalProductsPage() {
+  return (
+    <Suspense fallback={null}>
+      <RoyalProductsContent />
+    </Suspense>
   );
 }

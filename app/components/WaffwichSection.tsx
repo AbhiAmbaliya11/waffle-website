@@ -7,6 +7,7 @@ const products = [
   {
     id: 1,
     title: "Waffles",
+    category: "Waffle",
     script: "to die for",
     image: "/images/Waffle.png",
     bgColor: "#b28f6f",
@@ -15,6 +16,7 @@ const products = [
   {
     id: 2,
     title: "Mini Pancake",
+    category: "Mini Pancake",
     script: "fresh from",
     image: "/images/Mini_Pancake.png",
     bgColor: "#3e7c33",
@@ -23,6 +25,7 @@ const products = [
   {
     id: 3,
     title: "Shakes",
+    category: "Shakes & Beverages",
     script: "new flavor",
     image: "/images/Shakes.png",
     bgColor: "#d92d3b",
@@ -31,6 +34,7 @@ const products = [
   {
     id: 4,
     title: "Waffle Stick",
+    category: "Waffle Stick",
     script: "royal offers",
     image: "/images/Waffle_Sticks.png",
     bgColor: "#e69e38",
@@ -61,7 +65,11 @@ export default function WaffwichSection() {
 
       <div className="waffwich-grid">
         {products.map((product, i) => (
-          <Link key={product.id} href="/royal-products" style={{ textDecoration: 'none' }}>
+          <Link
+            key={product.id}
+            href={`/royal-products?category=${encodeURIComponent(product.category)}`}
+            style={{ textDecoration: 'none' }}
+          >
             <motion.div
               className="waffwich-card"
               style={{ backgroundColor: product.bgColor }}

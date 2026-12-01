@@ -365,9 +365,6 @@ export default function FranchisePage() {
                 <motion.div className="video-wrap" {...fadeInUp}>
                   <video src="/videos/waffle-video.mp4" autoPlay muted loop playsInline />
                 </motion.div>
-                <motion.div className="video-wrap" {...fadeInUp} transition={{ delay: 0.2 }}>
-                  <video src="/videos/waffle-video.mp4" autoPlay muted loop playsInline />
-                </motion.div>
               </div>
               <motion.div className="love-content" {...fadeInUp}>
                 <span className="section-subtitle">Our Passion</span>

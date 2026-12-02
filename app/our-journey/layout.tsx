@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: "/our-journey",
     siteName: "Waffle Castle",
     type: "website",
-    images: [{ url: "/images/waffle-castle-royal-waffle-post.png", alt: "Our Journey - Waffle Castle" }],
+    images: [{ url: "/images/waffle-castle-royal-king.png", alt: "Our Journey - Waffle Castle" }],
   },
 };
 

@@ -34,8 +34,8 @@ const slides = [
   },
   {
     video: "/videos/castle-brew.mp4",
-    title: "Castle Brew",
-    subtitle: "Cold & Refreshing",
+    title: "Hot Castle Brew",
+    subtitle: "Warm & Aromatic",
   },
 ];
 

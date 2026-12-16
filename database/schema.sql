@@ -93,13 +93,15 @@ CREATE TRIGGER set_past_events_updated_at
 
 -- ─── 5. Contact Leads ───────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.contact_leads (
-  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name       TEXT NOT NULL,
-  email      TEXT NOT NULL,
-  phone      TEXT NOT NULL DEFAULT '',
-  message    TEXT NOT NULL DEFAULT '',
-  status     TEXT NOT NULL DEFAULT 'New',
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name         TEXT NOT NULL,
+  email        TEXT NOT NULL,
+  phone        TEXT NOT NULL DEFAULT '',
+  inquiry_type TEXT NOT NULL DEFAULT '',
+  city         TEXT NOT NULL DEFAULT '',
+  message      TEXT NOT NULL DEFAULT '',
+  status       TEXT NOT NULL DEFAULT 'New',
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- ─── 6. Franchise Leads ─────────────────────────────────────

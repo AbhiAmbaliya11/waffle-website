@@ -2,20 +2,33 @@
 
 import Footer from "../components/Footer";
 import "./contact-us.css";
+import Link from "next/link";
 import { Mail, Phone, MapPin, Send, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
+
+const INQUIRY_OPTIONS = [
+  "Looking for Nearest Location",
+  "Looking for Job",
+  "Looking for Franchise",
+] as const;
 
 export default function ContactUsPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    inquiryType: "",
+    city: "",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const needsCity =
+    formData.inquiryType === "Looking for Job" ||
+    formData.inquiryType === "Looking for Franchise";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +43,14 @@ export default function ContactUsPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Something went wrong");
       setSubmitted(true);
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        inquiryType: "",
+        city: "",
+        message: "",
+      });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to send. Please try again.");
     } finally {
@@ -180,6 +200,61 @@ const contactInfo = [
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     />
                   </div>
+                  <div className="form-group">
+                    <label>How Can We Help?</label>
+                    <div className="inquiry-radio-group" role="radiogroup" aria-label="How Can We Help?">
+                      {INQUIRY_OPTIONS.map((option) => (
+                        <label
+                          key={option}
+                          className={`inquiry-radio-option ${
+                            formData.inquiryType === option ? "active" : ""
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="inquiryType"
+                            value={option}
+                            required
+                            checked={formData.inquiryType === option}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                inquiryType: e.target.value,
+                                city:
+                                  e.target.value === "Looking for Nearest Location"
+                                    ? ""
+                                    : formData.city,
+                              })
+                            }
+                          />
+                          <span>{option}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  {formData.inquiryType === "Looking for Nearest Location" && (
+                    <div className="castle-locator-box">
+                      <p>Find the nearest Waffle Castle outlet near you:</p>
+                      <Link href="/castle-locator" className="castle-locator-btn">
+                        <MapPin size={16} />
+                        Castle Locator
+                        <ArrowRight size={16} />
+                      </Link>
+                    </div>
+                  )}
+                  {needsCity && (
+                    <div className="form-group">
+                      <label>City Name</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Enter your city"
+                        required
+                        value={formData.city}
+                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                      />
+                    </div>
+                  )}
                   <div className="form-group">
                     <label>Message</label>
                     <textarea

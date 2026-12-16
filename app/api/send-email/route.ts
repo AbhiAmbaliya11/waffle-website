@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { query } from "@/lib/db";
+import { ensureContactLeadColumns, query } from "@/lib/db";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -8,6 +8,8 @@ interface ContactPayload {
   name: string;
   email: string;
   phone: string;
+  inquiryType?: string;
+  city?: string;
   message: string;
 }
 
@@ -108,6 +110,8 @@ ${emailHeader}
                 ${field("Full Name", p.name)}
                 ${field("Email Address", p.email)}
                 ${field("Phone Number", p.phone)}
+                ${p.inquiryType ? field("Inquiry Type", p.inquiryType) : ""}
+                ${p.city ? field("City", p.city) : ""}
                 ${field("Message", p.message)}
               </table>
             </td>
@@ -217,9 +221,18 @@ export async function POST(request: Request) {
     let dbSuccess = false;
     try {
       if (payload.formType === "contact") {
+        await ensureContactLeadColumns();
         await query(
-          `INSERT INTO public.contact_leads (name, email, phone, message, status) VALUES ($1, $2, $3, $4, $5);`,
-          [payload.name, payload.email, payload.phone || "", payload.message || "", "New"]
+          `INSERT INTO public.contact_leads (name, email, phone, inquiry_type, city, message, status) VALUES ($1, $2, $3, $4, $5, $6, $7);`,
+          [
+            payload.name,
+            payload.email,
+            payload.phone || "",
+            payload.inquiryType || "",
+            payload.city || "",
+            payload.message || "",
+            "New",
+          ]
         );
       } else if (payload.formType === "franchise") {
         await query(

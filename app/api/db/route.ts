@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { from } from "@/lib/db";
+import { ensureContactLeadColumns, from } from "@/lib/db";
 import { verifySessionToken } from "@/lib/db/auth";
 
 export const dynamic = "force-dynamic";
@@ -69,6 +69,10 @@ export async function POST(request: NextRequest) {
           { status: 401 }
         );
       }
+    }
+
+    if (table === "contact_leads") {
+      await ensureContactLeadColumns();
     }
 
     const builder = from(table);

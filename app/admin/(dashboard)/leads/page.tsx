@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { Fragment, useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/db/client";
 import { Inbox, ChevronDown } from "lucide-react";
 
@@ -9,6 +9,8 @@ interface ContactLead {
   name: string;
   email: string;
   phone: string;
+  inquiry_type?: string;
+  city?: string;
   message: string;
   status: string;
   created_at: string;
@@ -198,6 +200,8 @@ function ContactTable({
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
+            <th>Inquiry</th>
+            <th>City</th>
             <th>Status</th>
             <th>Received</th>
             <th>View</th>
@@ -205,8 +209,8 @@ function ContactTable({
         </thead>
         <tbody>
           {leads.map((lead) => (
-            <>
-              <tr key={lead.id}>
+            <Fragment key={lead.id}>
+              <tr>
                 <td>
                   <strong>{lead.name}</strong>
                 </td>
@@ -219,6 +223,8 @@ function ContactTable({
                   </a>
                 </td>
                 <td>{lead.phone || "—"}</td>
+                <td>{lead.inquiry_type || "—"}</td>
+                <td>{lead.city || "—"}</td>
                 <td>
                   <select
                     className="form-select"
@@ -257,8 +263,20 @@ function ContactTable({
               </tr>
               {expandedId === lead.id && (
                 <tr key={`${lead.id}-detail`}>
-                  <td colSpan={6}>
+                  <td colSpan={8}>
                     <div className="detail-panel">
+                      <div className="detail-row">
+                        <span className="detail-label">Inquiry Type</span>
+                        <span className="detail-value">
+                          {lead.inquiry_type || "—"}
+                        </span>
+                      </div>
+                      <div className="detail-row">
+                        <span className="detail-label">City</span>
+                        <span className="detail-value">
+                          {lead.city || "—"}
+                        </span>
+                      </div>
                       <div className="detail-row">
                         <span className="detail-label">Message</span>
                         <span className="detail-value">
@@ -269,7 +287,7 @@ function ContactTable({
                   </td>
                 </tr>
               )}
-            </>
+            </Fragment>
           ))}
         </tbody>
       </table>
@@ -315,8 +333,8 @@ function FranchiseTable({
         </thead>
         <tbody>
           {leads.map((lead) => (
-            <>
-              <tr key={lead.id}>
+            <Fragment key={lead.id}>
+              <tr>
                 <td>
                   <strong>
                     {lead.first_name} {lead.last_name}
@@ -402,7 +420,7 @@ function FranchiseTable({
                   </td>
                 </tr>
               )}
-            </>
+            </Fragment>
           ))}
         </tbody>
       </table>

@@ -32,6 +32,25 @@ export async function query<T = any>(
   return pool.query<T>(text, params);
 }
 
+let contactLeadColumnsPromise: Promise<void> | null = null;
+
+/** Ensures contact_leads has inquiry_type and city columns. */
+export async function ensureContactLeadColumns(): Promise<void> {
+  if (!contactLeadColumnsPromise) {
+    contactLeadColumnsPromise = query(`
+      ALTER TABLE public.contact_leads
+        ADD COLUMN IF NOT EXISTS inquiry_type TEXT NOT NULL DEFAULT '',
+        ADD COLUMN IF NOT EXISTS city TEXT NOT NULL DEFAULT '';
+    `)
+      .then(() => undefined)
+      .catch((err) => {
+        contactLeadColumnsPromise = null;
+        throw err;
+      });
+  }
+  return contactLeadColumnsPromise;
+}
+
 // Server-side PostgreSQL query builder
 export class ServerQueryBuilder<T = any> implements PromiseLike<{ data: any; count?: number | null; error: any }> {
   private tableName: string;

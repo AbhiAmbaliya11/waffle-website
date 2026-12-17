@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import HeroSection from "./components/HeroSection";
+import HomeSectionFireworks from "./components/HomeSectionFireworks";
+import AnniversaryStickyBadge from "./components/AnniversaryStickyBadge";
 import FranchiseSection from "./components/FranchiseSection";
 import CelebrateSection from "./components/CelebrateSection";
 import ImageSliderSection from "./components/ImageSliderSection";
@@ -18,9 +20,9 @@ import "./home.css";
 
 const slides = [
   {
-    image: "/images/hour-special-waffle.jpg",
-    title: "Hour Special",
-    subtitle: "Limited Time Treats",
+    image: "/images/Buy1get1.jpg",
+    title: "Buy 1 Get 2nd @ ₹21",
+    subtitle: "We're Turning 2! (19th–21st Dec)",
   },
   {
     video: "/videos/castle-brew-tv.mp4",
@@ -87,26 +89,45 @@ export default function Home() {
   return (
     <main className="home">
       <WelcomePopup />
+      <AnniversaryStickyBadge />
       <HeroSection />
-      <ImageSliderSection
-        slides={slides}
-        currentSlide={currentSlide}
-        setCurrentSlide={setCurrentSlide}
-        prevSlide={prevSlide}
-        nextSlide={nextSlide}
-      />
-      <WaffwichSection />
-      <RotatingMenuSection />
-      <BrandStorySection />
-      <ShowstopperSection
-        menuItems={menuItems}
-        activeMenu={activeMenu}
-        setActiveMenu={setActiveMenu}
-      />
-      <WaffleverseSection />
-      <CelebrateSection />
-      <StoreSection />
-      <InstagramFeedSection />
+      <HomeSectionFireworks burstDelayMs={100} burstLayout="corners" fireworkStyle="chrysanthemum">
+        <ImageSliderSection
+          slides={slides}
+          currentSlide={currentSlide}
+          setCurrentSlide={setCurrentSlide}
+          prevSlide={prevSlide}
+          nextSlide={nextSlide}
+        />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="center" fireworkStyle="spiral">
+        <WaffwichSection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="corners" fireworkStyle="starburst">
+        <RotatingMenuSection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="center" fireworkStyle="willow">
+        <BrandStorySection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="corners" fireworkStyle="finale">
+        <ShowstopperSection
+          menuItems={menuItems}
+          activeMenu={activeMenu}
+          setActiveMenu={setActiveMenu}
+        />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="all" fireworkStyle="starburst">
+        <WaffleverseSection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="all" fireworkStyle="finale">
+        <CelebrateSection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="center" fireworkStyle="willow">
+        <StoreSection />
+      </HomeSectionFireworks>
+      <HomeSectionFireworks burstDelayMs={150} burstLayout="corners" fireworkStyle="spiral">
+        <InstagramFeedSection />
+      </HomeSectionFireworks>
       <Footer />
     </main>
   );
